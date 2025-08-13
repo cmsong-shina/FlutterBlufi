@@ -377,6 +377,7 @@ public class BlufiClientImpl implements BlufiParameter {
             }
             byte[] postBytes = getPostBytes(type, encrypt, checksum, requireAck, frag, sequence, dataContent.toByteArray());
             dataContent.reset();
+            System.out.println("Wrote: " + toHex(postBytes));
             boolean posted = gattWrite(postBytes);
             if (!posted) {
                 return false;
