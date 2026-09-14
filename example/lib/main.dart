@@ -25,7 +25,8 @@ class _MyAppState extends State<MyApp> {
     super.initState();
     initPlatformState();
 
-    BlufiPlugin.instance.onMessageReceived(successCallback: (String data) {
+    BlufiPlugin.instance.onMessageReceived(successCallback: (String? data) {
+      if (data == null) return;
       print("success data: $data");
       setState(() {
         contentJson = data;
@@ -44,14 +45,14 @@ class _MyAppState extends State<MyApp> {
         }
       });
     },
-    errorCallback: (String error) {
+    errorCallback: (String? error) {
 
     });
   }
 
   // Platform messages are asynchronous, so we initialize in an async method.
   Future<void> initPlatformState() async {
-    String platformVersion;
+    String? platformVersion;
     // Platform messages may fail, so we use a try/catch PlatformException.
     try {
       platformVersion = await BlufiPlugin.instance.platformVersion;

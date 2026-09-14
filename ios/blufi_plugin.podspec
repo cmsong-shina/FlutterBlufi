@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'blufi_plugin'
-  s.version          = '0.0.1'
+  s.version          = '1.2.0'
   s.summary          = 'A new Flutter plugin.'
   s.description      = <<-DESC
 A new Flutter plugin.
@@ -13,17 +13,14 @@ A new Flutter plugin.
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Vconnex' => 'email@example.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
-  s.public_header_files = 'Classes/**/*.h'
-  s.private_header_files = 'Classes/BlufiLibrary/Security/openssl/include/openssl/*{.h,.cpp,.a}', 'Classes/BlufiLibrary/Security/openssl/include/*{.h,.cpp,.a}', 'Classes/BlufiLibrary/Security/openssl/*{.h,.cpp,.a}',
-  'Classes/BlufiLibrary/**/*{.h,.cpp,.a}'
+  s.source_files = 'blufi_plugin/Sources/blufi_plugin/**/*.{h,m}'
+  s.public_header_files = 'blufi_plugin/Sources/blufi_plugin/include/blufi_plugin/*.h'
   s.dependency 'Flutter'
-  s.platform = :ios, '8.0'
-  s.ios.xcconfig = { "HEADER_SEARCH_PATHS" => "$(SRCROOT)/../.symlinks/plugins/blufi_plugin/ios/Classes/BlufiLibrary/Security/openssl/include" }
-  s.ios.vendored_libraries = 'Classes/BlufiLibrary/Security/openssl/*{.a}'
-
-  # Flutter.framework does not contain a i386 slice.
-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386',
-   'ENABLE_BITCODE' => 'NO'}
+  s.dependency 'OpenSSL-Universal', '3.6.3000'
+  s.platform = :ios, '13.0'
+  s.frameworks = 'CoreBluetooth', 'CoreLocation', 'SystemConfiguration'
+  s.pod_target_xcconfig = {
+    'DEFINES_MODULE' => 'YES',
+    'HEADER_SEARCH_PATHS' => '$(inherited) "$(PODS_TARGET_SRCROOT)/blufi_plugin/Sources/blufi_plugin/include/blufi_plugin" "$(PODS_TARGET_SRCROOT)/blufi_plugin/Sources/blufi_plugin/BlufiLibrary" "$(PODS_TARGET_SRCROOT)/blufi_plugin/Sources/blufi_plugin/BlufiLibrary/Data" "$(PODS_TARGET_SRCROOT)/blufi_plugin/Sources/blufi_plugin/BlufiLibrary/Security" "$(PODS_TARGET_SRCROOT)/blufi_plugin/Sources/blufi_plugin/ESPAPPResources"'
+  }
 end
-

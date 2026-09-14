@@ -1,0 +1,50 @@
+//
+//  BlufiDH.m
+//  EspBlufi
+//
+//  Created by AE on 2020/6/10.
+//  Copyright © 2020 espressif. All rights reserved.
+//
+
+#import "BlufiDH.h"
+
+@implementation BlufiDH
+
+- (instancetype)initWithP:(NSData *)p G:(NSData *)g PublicKey:(NSData *)publicKey PrivateKey:(NSData *)privateKey DH:(nonnull DH *)dh {
+    self = [super init];
+    if (self) {
+        _p = p;
+        _g = g;
+        _publicKey = publicKey;
+        _privateKey = privateKey;
+        _dh = dh;
+    }
+    return self;
+}
+
+- (NSData *)generateSecret:(NSData *)srcPublicKey {
+    if (!_dh) {
+        NSLog(@"BlufiDH: DH is nil");
+        return nil;
+    }
+    BIGNUM *pubKey = BN_bin2bn(srcPublicKey.bytes, (int)srcPublicKey.length, NULL);
+    if (!pubKey) return nil;
+    int codes = 0;
+    if (DH_check_pub_key(_dh, pubKey, &codes) != 1 || codes != 0) {
+        BN_free(pubKey);
+        return nil;
+    }
+    NSMutableData *shareKey = [NSMutableData dataWithLength:DH_size(_dh)];
+    int length = DH_compute_key_padded(shareKey.mutableBytes, pubKey, _dh);
+    BN_free(pubKey);
+    return length > 0 ? shareKey : nil;
+}
+
+- (void)releaseDH {
+    if (_dh) {
+        DH_free(_dh);
+        _dh = nil;
+    }
+}
+
+@end

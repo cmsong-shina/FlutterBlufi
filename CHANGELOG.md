@@ -1,3 +1,12 @@
+## 1.2.0 - 2026-09-14
+
+* Add Swift Package Manager support and migrate the iOS example away from CocoaPods.
+* Replace bundled OpenSSL archives with OpenSSL 3.6.3000 XCFramework dependencies
+  for SwiftPM and CocoaPods, including Apple Silicon simulator support.
+* Update DH calls for opaque OpenSSL structures, fixed-width key encoding, and
+  failure handling.
+* Raise the native iOS minimum to 13.0 and allow Dart 3.
+
 ## 1.1.0 - 2026-09-14
 
 * Replace both `jcenter()` repositories in the Android plugin with `mavenCentral()`.
